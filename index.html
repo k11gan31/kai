@@ -1,73 +1,169 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>КЭЙДЕН МЕРИЛ — Вольный Клинок</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-</head>
-<body>
-  <div class="hud hud-tl"></div>
-  <div class="hud hud-tr"></div>
-  <div class="hud hud-bl"></div>
-  <div class="hud hud-br"></div>
-
-  <!-- MUSIC -->
-  <audio id="bgMusic" loop preload="auto">
-    <source src="vode-an.mp3" type="audio/mpeg" />
-  </audio>
-  <button class="music-btn" id="musicBtn" type="button" title="Музыка">
-    <span class="music-icon" id="musicIcon">♪</span>
-    <span class="music-label">VODE AN</span>
-  </button>
-
-  <!-- INTRO -->
-  <section class="intro" id="intro">
-    <div class="intro-bg" style="background-image:url('portrait.jpg')"></div>
-    <div class="intro-shade"></div>
-    <div class="intro-grid"></div>
-    <div class="intro-content">
-      <p class="intro-tag">СУПЕРКОММАНДОС  ·  ВНЕШНЕЕ КОЛЬЦО  ·  НАЙДЁНЫШ</p>
-      <h1 class="intro-title">
-        <span class="line">КЭЙДЕН</span>
-        <span class="line accent">МЕРИЛ</span>
-      </h1>
-      <p class="intro-sub">Вольный Клинок</p>
-      <button class="btn-enter" id="btnEnter" type="button" onclick="window.__enter&&window.__enter(event)">ВОЙТИ В ИСТОРИЮ</button>
-      <p class="intro-credo">«Держать слово. Поддерживать исправность снаряжения.<br>Всегда оставлять право уйти в гиперпространство.»</p>
-      <p class="intro-credo-src">— Кодекс, завещанный Шилосом</p>
-    </div>
-    <div class="intro-scroll-hint" id="scrollHint">↓</div>
-  </section>
-
-  <nav class="chapter-rail" id="chapterRail">
-    <button class="ch-btn active" data-target="ch-origin" type="button">01 · ПЕПЕЛИЩЕ</button>
-    <button class="ch-btn" data-target="ch-forge" type="button">02 · ЗАКАЛКА</button>
-    <button class="ch-btn" data-target="ch-blood" type="button">03 · КРОВЬ</button>
-    <button class="ch-btn" data-target="ch-blade" type="button">04 · КЛИНОК</button>
-    <button class="ch-btn" data-target="ch-armor" type="button">05 · БРОНЯ</button>
-    <button class="ch-btn" data-target="ch-arsenal" type="button">06 · АРСЕНАЛ</button>
-    <button class="ch-btn" data-target="ch-present" type="button">07 · НАСТОЯЩЕЕ</button>
-    <button class="ch-btn" data-target="ch-code" type="button">08 · РЕЗОЛНАРЕ</button>
-  </nav>
-
-  <main id="story" class="story hidden">
-    <section class="profile-bar">
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Кэйден Мерил — Вольный клинок</title>
+<style>
+*{box-sizing:border-box}html{background:#07080c;color:#faf9f8;--red:#ff5368;--gold-dim:#ff92a2}body{margin:0;font:16px/1.6 Arial,sans-serif}button,a,input{font:inherit;color:inherit;background:none;text-decoration:none;border:0;padding:0}button,a,summary,label{cursor:pointer}button:hover,a:hover,summary:hover,label:hover,.current{color:var(--red)}:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+#air,#dust{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#air{background:radial-gradient(ellipse at 29% 38%,#1a252c,transparent 47%),radial-gradient(ellipse at 65% 65%,#301823,transparent 47%),#08080c}
+#dust{opacity:.68}
+header{position:fixed;top:0;left:0;right:0;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:32px 5%;transition:background .25s}header.shade{background:#09090df7;padding-block:16px}
+.logo{font:bold 25px/.8 Arial;letter-spacing:-1px}.logo i{color:var(--red);font-style:normal}nav{display:flex;align-items:center}nav a{margin-left:clamp(14px,3.5vw,66px);font-size:15px}
+.full{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:105px 0 92px}
+h1,h2,h3,h4,p{margin:0}.word{display:inline-block;line-height:.84;letter-spacing:-.075em;text-align:center;position:relative;font-size:min(15.2vw,23vh);font-weight:900;cursor:pointer}
+.word strong{display:block;transform:scaleX(.96);-webkit-text-stroke:.026em}
+.word span{display:block;font-size:.77em;letter-spacing:.036em;font-weight:400;margin-top:.1em;line-height:.94;padding-left:.06em}
+.word:hover{color:white}.word:hover span{color:#ffbcc5}
+.subtitle{margin:1.1em 0 1.6em;color:#ddd7d9;font-size:clamp(15px,1.4vw,23px);letter-spacing:.02em}
+.seal{display:flex;align-items:center;flex-direction:column;color:#ef7584;position:relative}.seal em{position:absolute;top:100%;white-space:nowrap;font:12px monospace;letter-spacing:.2em;padding:10px}.glyph{display:block;max-width:100%;height:22px;color:#ff8191}
+.edge,.numbers{position:fixed;bottom:6%;z-index:5;font:11px Arial;letter-spacing:.18em;text-transform:uppercase}.edge{left:5%;writing-mode:vertical-rl;display:flex;align-items:center}.edge:after{content:'';height:46px;border-right:1px solid #ccc;margin-top:13px}
+.numbers{right:5%;display:flex;flex-direction:column;align-items:center}.numbers a{width:30px;height:23px;display:grid;place-items:center}.numbers a:after{content:'';width:5px;height:5px;border:1px solid #aaa;transform:rotate(45deg)}.numbers a.current:after{background:var(--red);border-color:var(--red)}
+.gallery{width:min(72vw,106vh,1080px);display:flex;align-items:center;justify-content:space-between;touch-action:pan-y}
+.cover{position:relative;display:block;width:29%;background:#121116 center/cover;box-shadow:0 14px 35px #0009;isolation:isolate;overflow:hidden;color:white;transition:transform .35s}
+.cover:before{content:'';padding-top:100%;display:block}.cover:after{content:'';position:absolute;inset:0;top:0;bottom:0;left:0;right:0;z-index:-1;background:linear-gradient(145deg,#0006,transparent 47%),linear-gradient(transparent 55%,#000b)}
+.cover.active{width:36%;animation:fade .36s ease-out}.cover:hover{transform:translateY(-6px);color:white}.cover:not(.active){filter:brightness(.75)}
+.cover b,.cover span{position:absolute;font-size:clamp(9px,1vw,15px);left:7%;text-align:left}.cover b{top:6%;letter-spacing:.09em}.cover span{bottom:7%;font-weight:bold;line-height:1.03;text-transform:uppercase;max-width:89%;font-size:clamp(12px,1.75vw,34px);letter-spacing:-.055em}
+.c0,.c1,.c2,.c3{background-image:url(echo/30bd50c41bae.webp);background-size:201% 201%}.c0{background-position:0 0}.c1{background-position:100% 0}.c2{background-position:0 100%}.c3{background-position:100% 100%}
+.c4{background-image:url(echo/495be5a0e517.webp);background-position:50% 14%}.c6{background-image:url(echo/50d22a55aec4.jpeg);background-position:50% 12%}
+.c7{background:linear-gradient(135deg,#b0193a,#44091f)}.c7 .glyph{position:absolute;left:8%;top:40%;width:84%;height:18%;color:white}
+.row{display:flex;justify-content:center;align-items:center;margin:30px 0 12px}.row button{font-size:27px;width:56px}.row h2{font-weight:400;font-size:clamp(24px,3.4vw,64px);letter-spacing:-.04em;text-transform:uppercase;line-height:1.1;margin:0 12px}
+#desc{color:#ccc6ca;font-size:16px;width:min(78%,540px);min-height:3.4em}
+.action,.next,.plates button,.plate button{display:inline-block;padding:10px 32px;background:#ffffff10;border:1px solid #ffffff24;margin:18px 4px 0;font-size:15px}
+.action:hover,.next:hover,.plates button[aria-pressed="true"]{background:#d42a49;color:white;border-color:#d42a49}
+#resume{position:absolute;bottom:6%;font-size:14px}.profile-bar,.ars-track,.sk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1c}
+.pb-item,.ars-card,.sk{padding:24px;background:#111217}.pb-item span,.sk span{display:block;color:#c0bbc3;font-size:15px}
+#about,#scripture,main{margin:auto;width:min(80%,920px)}#about h2,#scripture h2,main h2{font:normal clamp(36px,5vw,84px)/1.05 Arial;text-transform:uppercase;letter-spacing:-.05em;margin:20px 0 28px}
+#about .profile-bar{width:min(100%,740px)}.audio{margin-top:30px}.audio label{display:block;color:#ff90a0;margin-bottom:14px}
+#scripture .etch{width:min(95%,560px)}.etch input{background:#ffffff0a;border-bottom:1px solid #ef546e;width:100%;text-align:center;font-size:25px;letter-spacing:.14em;padding:14px 0;margin:18px 0 30px}.etch p{color:#b4acb1;margin-top:20px}.etch canvas,.etch svg{height:auto;width:auto;max-height:55px;margin:auto;max-width:100%}
+main{padding:115px 0 120px}main>section{animation:fade .35s ease-out}.ch-body,.code-list,.char-note{max-width:685px;margin:auto}
+main p,blockquote{font:20px/1.72 Georgia;color:#dedce1;margin:0 auto 1.35em}main h2,main small,.split>div:first-child{text-align:center;display:block}.split .glyph{margin:0 auto 30px}
+main small,.ars-code,.sk-label{font:13px Arial;letter-spacing:.16em;text-transform:uppercase;color:#ff8b9c}
+blockquote{color:#fff;border-left:2px solid #ec425d;padding:10px 0 10px 28px;font-style:italic}cite{display:block;font-size:16px;margin-top:12px}.ars-card p{font:17px/1.65 Arial}.ars-card h4{font-size:24px;margin:8px 0}.sk-label{margin:35px 0 16px}.code-row,details{padding:20px 0;border-top:1px solid #fff3}.mando{display:block;font-size:23px}.ru{color:#ccc}.char-note{margin-top:28px}
+.next{display:table;margin:38px auto 0}.plates{text-align:center;margin:20px auto}#ch-armor p{max-width:680px}.plate{position:relative;margin:18px auto;text-align:center}.plate img{height:auto;max-height:65vh;max-width:100%}.plate.zoom img{max-height:none;width:100%}.plate button{display:block;background:#14151a;margin:auto}
+#back{display:block;text-align:center;margin-top:30px;color:#ff9baa}
+.reader .edge,.reader .numbers{display:none}.reader #dust{opacity:.25}
+@keyframes fade{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+@media(max-width:740px){header,header.shade{padding:22px 5%}nav a{font-size:13px}.logo{font-size:19px}.word{font-size:21vw}.gallery{width:100%;overflow:hidden;justify-content:center;padding:20px 0}.cover{flex:none;width:43%;margin:0 2%}.cover.active{width:57%}.cover:not(.active) span,.cover:not(.active) b{display:none}.row button{width:36px;flex-shrink:0}.row h2{font-size:25px;margin:0 5px}.row{margin-top:12px}#desc{font-size:15px}.cover span{font-size:16px}.edge{font-size:10px}.numbers,.edge{bottom:3%}#about,#scripture,main{width:89%}.pb-item{padding:11px}.pb-item strong{font-size:15px}.ars-track,.sk-grid{grid-template-columns:1fr}main p,blockquote{font-size:18px}.plates button{padding:10px}.full{padding:94px 0 110px}.glyph{height:19px}.action{padding:10px 20px}#resume{bottom:4%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+body{isolation:isolate;background:transparent}
+#air,#dust{z-index:-4}
+#atmos{position:fixed;inset:0;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:-2;pointer-events:none;opacity:0;transition:opacity .65s}
+.live #atmos{opacity:1}
+#atmos .scene{position:absolute;top:-5%;left:-6%;width:112%;height:110%;opacity:0;transition:opacity 1s ease;filter:grayscale(.67) brightness(.74) saturate(.9);animation:float 26s ease-in-out infinite alternate}
+#atmos .scene.show{opacity:1}
+.scene>div{position:absolute;width:100%;height:100%;background-repeat:no-repeat}
+.scene .c0,.scene .c1,.scene .c2,.scene .c3{height:max(112vw,110vh);top:50%;transform:translateY(-50%);width:max(112vw,110vh);left:50%;transform:translate(-50%,-50%)}
+.scene .c6{background-size:cover;background-position:50% 26%}
+.scene .c7{background:radial-gradient(ellipse at 72% 52%,#bfab8e,#171821 54%,black)}
+.scene .c7 svg{height:auto;top:38%;opacity:.3}
+.scene .c5,.c5{background:#15191e repeating-linear-gradient(118deg,#090b0e 0 9px,#1b2228 10px 11px,#101519 12px 22px)}
+#atmos:after{content:'';position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(90deg,#08090b60,#08090be8 34%,#08090be8 66%,#08090b60),linear-gradient(#08080bb0,transparent 30%,transparent 72%,#030307aa)}
+.reader #atmos:after{background:linear-gradient(90deg,#05060855,#08090bec 26%,#08090bf5 49%,#08090bec 74%,#05060855),linear-gradient(#0006,transparent 55%,#0006)}
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s}
+.live #stars{opacity:.85}
+@keyframes float{from{transform:translate3d(-2%,0,0) scale(1.015)}to{transform:translate3d(2%,1.6%,0) scale(1.08)}}
+#stage{transition:opacity .36s ease,transform .5s cubic-bezier(.18,.64,.2,1)}
+#stage.leaving{opacity:0;transform:translateY(-9px);pointer-events:none}
+#stage.entering{opacity:0;transform:translateY(14px);transition:none}
+main>section{animation:none}
+#monoList a{text-shadow:0 2px 14px #000}
+#monoList .strip{opacity:.93}
+#monoList a.selected .strip{filter:grayscale(.2);opacity:1}
+#monoList a.selected b{color:#fff}
+#monoList a.selected em{transform:translateX(-6px)}
+#monoList a em{transition:transform .3s}
+main p{color:#eeeae5;text-shadow:0 1px 7px #000}
+#motion{position:fixed;bottom:18px;right:20px;z-index:9;background:#0c0e11c9;border:1px solid #ffffff50;padding:8px 12px;font:12px Arial;letter-spacing:.045em;display:none}
+.live #motion{display:block}
+.paused #atmos .scene{animation-play-state:paused}
+.plate{max-width:960px}.plate img{max-height:76vh;border:1px solid #ffffff25}
+.plate.zoom img{max-width:100%;width:auto;max-height:none}
+.plate.compare{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:10px}
+.plate.compare img{width:100%;max-height:none}.plate.compare button{display:none}
+#ch-armor .next{margin-top:24px}
+#ch-armor #caption{font:14px Arial;letter-spacing:.04em;text-transform:none}
+.plates button{padding:10px 20px}
+header.shade{background:linear-gradient(#090a0bfc,#090a0be8 75%,transparent)}
+@media(max-width:740px){.reader #atmos:after{background:#06070ad9}#atmos:after{background:#08090bc0}.plates button{font-size:14px;padding:10px;margin:2px}.plate.compare{grid-template-columns:1fr}#motion{right:8px;bottom:6px}.live #stars{opacity:.45}#albums{padding-bottom:100px}main{padding-top:90px}#home .seal svg{max-width:60vw}}
+@media(prefers-reduced-motion:reduce){#atmos .scene{animation:none}#stage,#atmos{transition:none}}
+</style>
+<div id="atmos" aria-hidden="true"></div><style>
+.reader #stars,.reader #atmos,.reader #dust{filter:grayscale(1)}
+.reader #atmos{opacity:.34}
+#echo{position:fixed;top:0;bottom:0;left:0;right:0;pointer-events:none;overflow:hidden;z-index:-1;opacity:0;transition:opacity .65s}
+.reader #echo{opacity:1}
+.bank{position:absolute;top:0;bottom:0;width:calc(50vw - 295px);width:max(24vw,50vw - 295px);left:0;--shade:linear-gradient(90deg,#000 12%,#000d 54%,transparent 100%);-webkit-mask-image:var(--shade);mask-image:var(--shade);opacity:.62}
+.bank+.bank{left:auto;right:0;--shade:linear-gradient(-90deg,#000 12%,#000d 54%,transparent 100%);opacity:.55}
+.roll{animation:passage 212s linear infinite;animation-delay:-6s;will-change:transform}
+.bank+.bank .roll{animation-duration:242s;animation-direction:reverse;animation-delay:-224s}
+.frameArt{height:66vh;position:relative;overflow:hidden;--edge:linear-gradient(transparent,#000 24%,#000 70%,transparent);-webkit-mask-image:var(--edge);mask-image:var(--edge)}
+.frameArt img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.84);display:block}
+.frameArt.small img{object-fit:contain}
+.frameArt.bubble img{height:156%;position:absolute;bottom:0;object-position:84% 100%}
+.paused #echo .roll,body:not(.reader) #echo .roll{animation-play-state:paused}
+@keyframes passage{to{transform:translate3d(0,-50%,0)}}
+@media(max-width:1180px){.bank,.bank+.bank{opacity:.4}}
+@media(max-width:960px){.bank,.bank+.bank{width:36vw;opacity:.22}.reader main{background:radial-gradient(ellipse,#060708ab,transparent)}}
+@media(max-width:700px){.bank,.bank+.bank{width:62vw;opacity:.16}.frameArt{height:52vh}}
+@media(prefers-reduced-motion:reduce){#echo{transition:none}}
+</style>
+<div id="echo" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas><button id="motion">Пауза фона</button><div id="air"></div><canvas id="dust" width="1100" height="740"></canvas>
+<style>
+html{--red:#e6d8bc;--gold-dim:#cec6b6;background:#060606}#air,#dust,.numbers,.edge,.logo,.seal em{display:none}
+header{padding:3.3vw 6.5%;background:linear-gradient(#0008,transparent)}header.shade{background:#070707ef}
+header:before{display:none}.monoBrand{font:24px Georgia;letter-spacing:-.03em}.monoBrand sup{font:11px Arial;vertical-align:top}
+nav a{font-size:12px;text-transform:uppercase;letter-spacing:.13em}
+#home{background:#020202;position:relative;isolation:isolate;text-align:left;align-items:flex-start;justify-content:flex-end;padding:0 6.5% 9vh;min-height:max(550px,100vh);min-height:max(550px,100svh)}
+#heroPic{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;z-index:-2}
+#home:before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(0deg,#000b,transparent 50%),radial-gradient(ellipse 60% 57% at 11% 82%,#000 10%,#0009 57%,transparent);z-index:-1}
+#home h1{font:normal clamp(42px,5.3vw,104px)/1.01 Georgia;letter-spacing:-.04em;text-transform:uppercase;margin:15px 0}
+#home p{color:#eee;font-size:15px}
+#home .action,.action:hover,.plates button[aria-pressed=true]{background:#eee9dc;color:black}
+#home .action{margin:25px 25px 0 0;padding:13px 25px;font-size:14px}#home .action:hover{background:white}
+#home .seal{filter:grayscale(1);align-items:flex-start}.seal .glyph{height:19px}
+#resume{right:6%;bottom:6%}
+#albums{width:min(87%,1200px);margin:auto;padding:115px 0 70px}
+#albums .gallery,#albums .row,#albums #desc,#albums #open{display:none}
+#monoList{width:100%;text-align:left}#monoList>a{display:flex;align-items:center;border-top:1px solid #444;padding:15px 0;transition:.35s}
+#monoList b{font:12px Arial;color:#baa;margin-right:5%}#monoList .strip{width:21%;height:clamp(54px,6vw,110px);background-position:center;background-size:cover;overflow:hidden;filter:grayscale(1);opacity:.78;transition:.35s}
+.strip div{width:100%;padding-bottom:100%;transform:translateY(-29%);background-repeat:no-repeat;background-size:cover}
+.strip .c0,.strip .c1,.strip .c2,.strip .c3{background-size:201% 201%}
+#monoList a:hover .strip{filter:none;opacity:1;width:27%}#monoList strong{font:normal clamp(24px,3vw,56px) Georgia;margin-left:6%;letter-spacing:-.04em}#monoList em{margin-left:auto;font-style:normal}
+#monoList h2{font:normal 16px Arial;text-transform:uppercase;letter-spacing:.3em;margin:30px 0}
+#about h2,#scripture h2,main h2{font-family:Georgia}.glyph,.etch canvas{filter:grayscale(1)}.sk,.pb-item,.ars-card{background:#101010}
+main small, .ars-code,.sk-label,#back,.audio label{color:#d9caaa}blockquote,.etch input{border-color:#d9caaa}
+@media(max-width:740px){.monoBrand{font-size:17px}nav a{letter-spacing:0;font-size:11px}header{padding:24px 5%}#home{padding-bottom:11vh}#heroPic{height:70%;object-position:66% top}#home:before{background:linear-gradient(transparent 36%,#020202 69%)}#home h1{font-size:12vw}#resume{bottom:4%}#monoList strong{font-size:6vw}#monoList .strip{width:19%}#monoList a:hover .strip{width:19%}}
+</style>
+<style>#home{overflow:hidden;background:transparent}#dust,#air{display:block;filter:grayscale(1);opacity:.8}#heroPic{width:62vw;height:auto;right:1vw;top:1vh;left:auto;filter:grayscale(1) contrast(1.17) brightness(1.35);-webkit-mask-image:linear-gradient(#000 0%,#000 42%,transparent 67%);mask-image:linear-gradient(#000 0%,#000 42%,transparent 67%)}.giant{position:absolute;top:10vh;left:4vw;z-index:-3;white-space:nowrap;width:92vw;height:54vh}.giant text{font-weight:bold;fill:url(#silver)}#home:before{background:linear-gradient(0deg,#030303 0%,transparent 28%),radial-gradient(ellipse 51% 48% at 16% 78%,#000 10%,#000a 65%,transparent)}@media(max-width:740px){#heroPic{top:12vh;width:116vw;right:-26vw}.giant{height:29vh;top:10vh}#home:before{background:linear-gradient(transparent 35%,#050505 69%)}}@media(min-aspect-ratio:2/1){#heroPic{width:110vh;right:5vw}#home{padding-bottom:5vh}#home h1{font-size:8vh}}</style><header><a href="#home" class="monoBrand">MEREEL <sup>01</sup></a><a class="logo" href="#home" aria-label="Кэйден Мерил">КЭ<br>М<i>Р</i></a><nav><a href="#albums">Главы</a><a href="#about">Персонаж</a><a href="#scripture">Алфавит</a></nav><style>
+header nav{margin-left:auto}header nav a+a{margin-left:10px}
+#score{margin-left:3vw;display:flex;align-items:center;gap:9px;border:1px solid #ffffff50;padding:9px 13px;background:#090909aa;color:#eee9dc;font:11px Arial;text-transform:uppercase;letter-spacing:.11em}
+#score i{display:flex;align-items:center;height:15px;gap:3px}
+#score b{background:currentColor;width:2px;height:6px}
+#score b:nth-child(2){height:15px;animation-delay:-.3s}
+#score b:nth-child(3){height:10px;animation-delay:-.6s}
+#score[aria-pressed=true]{color:#121212;background:#eee9dc}
+#score[aria-pressed=true] b{animation-name:beat;animation-duration:.85s;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes beat{to{transform:scaleY(.27)}}
+@media(max-width:800px){#score span{display:none}#score{padding:8px;margin-left:2vw}header nav{gap:3vw}header nav a{margin:0;font-size:10px}}
+@media(max-width:390px){header .monoBrand{font-size:16px}header nav a{letter-spacing:.04em;font-size:9px}header nav{gap:2vw}}
+@media(prefers-reduced-motion:reduce){#score[aria-pressed=true] b{animation:none}}
+</style>
+<button id="score" aria-label="Включить музыку" aria-pressed="false" title="Включить музыку · Пепел"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Музыка</span></button>
+</header><div id="stage">
+<div class="full" id="home"><svg class="giant" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#999"/><stop offset="1" stop-color="#171717"/></linearGradient></defs><text x="0" y="285" font-size="374" textLength="1000" lengthAdjust="spacingAndGlyphs">MEREEL</text></svg><svg id="heroPic" viewBox="0 0 416 624"><defs><clipPath id="person"><path d="M0 405L0 315L13 310L21 279L41 268L16 166L23 161L37 178L58 218L83 263L89 287L97 276L99 252L110 230L125 213L135 193L128 182L127 153L117 117L120 99L116 44L110 44L109 30L145 25L145 36L120 43L126 89Q143 48 184 51Q210 52 225 74L222 38L224 38L230 90L240 96L248 159L242 167L253 171L268 179L284 182L283 153L279 150L280 139L290 99L284 55L296 28L307 53L302 99L315 144L310 158L309 188L350 216L370 213L378 238L377 334L394 340L408 366L416 394V624H0Z"/></clipPath></defs><image href="echo/50d22a55aec4.jpeg" width="416" height="624" clip-path="url(#person)"/></svg><button class="seal" title="Прочитать надпись" aria-label="Расшифровать имя"><span data-word="KAYDEN MEREEL"><svg class="glyph" width="247" height="27" viewBox="0 0 260 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M8 0V24M2 5L10 15L8 18H2M2 13H8"/><path transform="translate(22 2)" d="M8 24V0L4 16V19L6 20"/><path transform="translate(42 2)" d="M4 0V22L5 23M4 10H11"/><path transform="translate(62 2)" d="M3 0V23H11M7 0V23"/><path transform="translate(82 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(102 2)" d="M7 24V1H11M4 11V16"/><path transform="translate(142 2)" d="M2 1H10V5L5 14V24"/><path transform="translate(162 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(182 2)" d="M5 0V24M5 10L3 16L5 19H11M5 14H11"/><path transform="translate(202 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(222 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(242 2)" d="M5 0V24M2 7L9 4L11 1M2 12H5M2 18H5"/></svg></span><em>＋</em></button><h1>Кэйден<br>Мерил</h1><p>Вольный клинок Внешнего Кольца</p><div><a class="action" href="#albums">Все главы　→</a><a href="#ch-origin">Читать　→</a></div><a id="resume" hidden></a></div>
+<div class="full" id="albums" hidden><div id="monoList"></div><div class="gallery"></div><div class="row"><button id="prev" aria-label="Назад">←</button><h2 aria-live="polite"></h2><button id="next" aria-label="Вперёд">→</button></div><p id="desc"></p><a class="action" id="open"></a></div>
+<div class="full" id="about" hidden><h2>Кэйден Мерил</h2><section class="profile-bar">
       <div class="pb-item"><span>ИМЯ</span><strong>Кэйден Мерил</strong></div>
       <div class="pb-item"><span>СТАТУС</span><strong>Суперкоммандос</strong></div>
       <div class="pb-item"><span>ПРОИСХОЖДЕНИЕ</span><strong>Шахтёрская колония</strong></div>
       <div class="pb-item"><span>ЭПОХА</span><strong>Ранняя Империя</strong></div>
       <div class="pb-item"><span>РОЛЬ</span><strong>Вольный клинок</strong></div>
       <div class="pb-item"><span>НАСТАВНИК</span><strong>Шилос</strong></div>
-    </section>
-
-    <section class="chapter" id="ch-origin">
-      <div class="ch-num">CHAPTER 01</div>
-      <h2 class="ch-title">Пепелище</h2>
+    </section><a href="#ch-armor" class="action">Осмотреть броню</a><div class="audio"><label for="tune">♫　Выбрать свою музыку</label><input id="tune" type="file" hidden accept="audio/*"><button id="restore">Вернуть тему «Пепел»</button><audio controls hidden loop preload="none" src="echo/ash.mp3"></audio></div></div>
+<div class="full" id="scripture" hidden><h2>Мандалорское<br>письмо</h2><div class="etch"><label for="stamp">Мандалорская надпись</label><input id="stamp" maxlength="23" value="MEREEL" spellcheck="false"><div id="mark" data-word="MEREEL"><svg class="glyph" width="114" height="27" viewBox="0 0 120 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M2 1H10V5L5 14V24"/><path transform="translate(22 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(42 2)" d="M5 0V24M5 10L3 16L5 19H11M5 14H11"/><path transform="translate(62 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(82 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(102 2)" d="M5 0V24M2 7L9 4L11 1M2 12H5M2 18H5"/></svg></div><p>Введи имя латиницей, A–Z. Знаки передают буквы, сохраняя исходное написание.</p></div><a class="action" href="#ch-code">Кодекс Кэйдена</a></div>
+<a class="edge" href="#albums">Листай</a><div class="numbers"></div>
+<main hidden><section id="ch-origin"><div class="split"><div><small>Глава 01　 /　 08</small><h2>Пепелище</h2><div data-word="MEREEL"><svg class="glyph" width="114" height="27" viewBox="0 0 120 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M2 1H10V5L5 14V24"/><path transform="translate(22 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(42 2)" d="M5 0V24M5 10L3 16L5 19H11M5 14H11"/><path transform="translate(62 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(82 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(102 2)" d="M5 0V24M2 7L9 4L11 1M2 12H5M2 18H5"/></svg></div></div><div>
       <div class="ch-body">
         <p>Ранние годы стёрлись под давлением постоянного выживания. Остались лишь запах плавленого пластика, машинного масла и едкого дыма над безымянной шахтёрской колонией Внешнего Кольца. Сотни рабочих сменяли друг друга в глубоких выработках, обогащая корпоративные синдикаты и едва сводя концы с концами.</p>
         <p>Кэйдену едва исполнилось шесть, когда на горизонте появились силуэты забронированных десантных ботов. Бродячая банда мародёров и работорговцев решила зачистить неучтённое поселение ради лёгкой наживы и захвата рабочих рук для рынков Нар-Шаддаа.</p>
@@ -76,11 +172,7 @@
         <p>Именно там его обнаружил Шилос. Уже преобразившийся после встречи с уцелевшим Джанго Феттом, мандалорец зафиксировал слабый тепловой след в заблокированной вентиляционной шахте. Раздвинул оплавленные листы переборки гидравлическими перчатками и извлёк испуганного, испачканного сажей ребёнка, пытавшегося отбиваться обломком арматуры.</p>
         <p>Шилос молча зафиксировал оружие и долго смотрел в глаза мальчику сквозь тонированное стекло Т-визора. Древний закон вступил в силу. На борту штурмового корабля прошёл обряд признания найдёныша. Мальчика нарекли Кэйденом и даровали фамилию Мерил.</p>
       </div>
-    </section>
-
-    <section class="chapter alt" id="ch-forge">
-      <div class="ch-num">CHAPTER 02</div>
-      <h2 class="ch-title">Закалка</h2>
+    <a class="next" href="#ch-forge">02　 Закалка　 →</a></div></div></section><section id="ch-forge"><div class="split"><div><small>Глава 02　 /　 08</small><h2>Закалка</h2><div data-word="SHILOS"><svg class="glyph" width="114" height="27" viewBox="0 0 120 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M5 0V24M2 7L9 4L11 1"/><path transform="translate(22 2)" d="M1 1L3 3H1ZM6 1L8 3H6ZM11 1L13 3H11ZM2 23V9H12M12 6V24"/><path transform="translate(42 2)" d="M8 0V24M2 23L5 19L11 17"/><path transform="translate(62 2)" d="M5 0V24M2 7L9 4L11 1M2 12H5M2 18H5"/><path transform="translate(82 2)" d="M4 2V19M4 15H9M9 0V24"/><path transform="translate(102 2)" d="M5 0V24M2 7L9 4L11 1"/></svg></div></div><div>
       <div class="ch-body">
         <p>Жизнь на борту модифицированного грузового судна Шилоса — дома, склада запчастей и оружейной лаборатории — была далека от беззаботного детства. Шилос, принявший учения Джастера Мерила через беседы с Джанго Феттом, перенёс на воспитание приёмного сына всю суровость обновлённой мандалорской доктрины.</p>
         <p>Для воина не существовало скидок на возраст. Каждый день Кэйдена расписывался по часам: технические тренировки, огневая подготовка в замкнутых пространствах, законы выживания во враждебной среде.</p>
@@ -90,11 +182,7 @@
         <blockquote>Доспехи и оружие ничего не стоят, если внутри шлема пустота. Мандалорец силён лишь тогда, когда его меч служит щитом, а слово — законом.<br><cite>— Учение Джастера Мерила через Джанго Фетта</cite></blockquote>
         <p>Проходя через изнурительные спарринги в грузовом трюме, Кэйден понял: выживание требует не только силы, но и абсолютной дисциплины ума.</p>
       </div>
-    </section>
-
-    <section class="chapter" id="ch-blood">
-      <div class="ch-num">CHAPTER 03</div>
-      <h2 class="ch-title">Кровь на стали</h2>
+    <a class="next" href="#ch-blood">03　 Кровь на стали　 →</a></div></div></section><section id="ch-blood"><div class="split"><div><small>Глава 03　 /　 08</small><h2>Кровь на стали</h2><div data-word="KAYDEN"><svg class="glyph" width="114" height="27" viewBox="0 0 120 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M8 0V24M2 5L10 15L8 18H2M2 13H8"/><path transform="translate(22 2)" d="M8 24V0L4 16V19L6 20"/><path transform="translate(42 2)" d="M4 0V22L5 23M4 10H11"/><path transform="translate(62 2)" d="M3 0V23H11M7 0V23"/><path transform="translate(82 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(102 2)" d="M7 24V1H11M4 11V16"/></svg></div></div><div>
       <div class="ch-body">
         <p>Относительно стабильный период рухнул в день девятнадцатилетия Кэйдена. Контракт на сопровождение гуманитарного конвоя с медицинским оборудованием и силовой энергетикой для независимой шахтёрской артели. Заказ казался рутинным. За ним стояла многоходовка криминального синдиката, сотрудничавшего с нарождающейся имперской бюрократией.</p>
         <p>На расчётной точке рандеву у заброшенной перерабатывающей станции автоматические шлюзы закрылись. Из тени технических галерей хлынули штурмовые отряды наёмников и боевые дроиды.</p>
@@ -103,11 +191,7 @@
         <blockquote>Кэйден в отчаянии колотил кулаками по раскалённому металлу, наблюдая сквозь смотровое стекло, как Шилос принимает свой последний бой — до конца оправдывая кодекс Суперкоммандос.</blockquote>
         <p>Автоматика аварийного сброса вытолкнула спасательную капсулу в холодный вакуум. Из столкновения Кэйден вынес повреждённый корабль-мастерскую, семейную броню приёмного отца и тяжёлый груз ответственности за продолжение его дела.</p>
       </div>
-    </section>
-
-    <section class="chapter alt" id="ch-blade">
-      <div class="ch-num">CHAPTER 04</div>
-      <h2 class="ch-title">Вольный клинок</h2>
+    <details><summary>После боя　 /　 Второе кресло</summary><p>Кэйден дважды проверил герметичность рубки. На третьем круге понял, чего ждёт. Обычно на этом месте Шилос стучал костяшками по переборке. Два раза. Можно было снимать шлем.</p><p>Он сел в кресло второго пилота и сам постучал по стене. Снять шлем в тот вечер так и не смог.</p></details><a class="next" href="#ch-blade">04　 Вольный клинок　 →</a></div></div></section><section id="ch-blade"><div class="split"><div><small>Глава 04　 /　 08</small><h2>Вольный клинок</h2><div data-word="MEREEL"><svg class="glyph" width="114" height="27" viewBox="0 0 120 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M2 1H10V5L5 14V24"/><path transform="translate(22 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(42 2)" d="M5 0V24M5 10L3 16L5 19H11M5 14H11"/><path transform="translate(62 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(82 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(102 2)" d="M5 0V24M2 7L9 4L11 1M2 12H5M2 18H5"/></svg></div></div><div>
       <div class="ch-body">
         <p>Переход Республики в Имперский режим застал Кэйдена в момент глубокой внутренней перестройки. Во Внешнем Кольце росли гарнизоны штурмовиков. Независимые сектора один за другим подпадали под милитаристский контроль.</p>
         <p>Понимая бесперспективность открытого противостояния в одиночку, Кэйден перерегистрировал транспондер на нейтральные частоты, ушёл в тень и занял нишу независимого вольного клинка.</p>
@@ -116,49 +200,7 @@
         <p><strong>Непреступаемые чёрные линии.</strong> Принципиальный отказ от зачисток мирных поселений, охоты на беженцев или устранения политических неугодных по заказу имперских садистов. Попытка навязать подобные условия — немедленный разрыв сделки.</p>
         <p class="gold-line">Лавируя между патрулями имперского флота и зонами влияния синдикатов, Кэйден заработал репутацию опасного, беспристрастного профессионала, чьё слово на границе миров ценилось выше любых векселей.</p>
       </div>
-    </section>
-
-    <!-- ARMOR -->
-    <section class="chapter armor-chapter" id="ch-armor">
-      <div class="ch-num">CHAPTER 05</div>
-      <h2 class="ch-title">Броня</h2>
-      <p class="armor-lead">Композитная броня из бескара и дюрастали. Наследие Шилоса, доведённое собственными руками. На груди — потёртый временем герб клана.</p>
-      <div class="schematic-wrap">
-        <img src="armor-schematic.jpg" alt="Техническая схема брони Кэйдена Мерила" class="schematic-img" />
-        <div class="schematic-meta">
-          <span>BESKAR'GAM</span>
-          <span>TECHNICAL SCHEMATIC</span>
-          <span>МЕРИЛ</span>
-        </div>
-      </div>
-      <div class="ch-body" style="margin-top:2rem">
-        <p>В повседневной обстановке на станциях Кэйден предпочитает не привлекать внимания: снимает шлем в безопасных зонах, ведёт сдержанные переговоры и держится в тени. Но стоит ситуации накалиться — композитная броня застёгивается на все замки, а тактический визор начинает сканировать периметр.</p>
-        <div class="schematic-wrap" style="margin-top:2rem">
-          <img src="portrait.jpg" alt="Портрет Кэйдена Мерила" class="schematic-img" />
-          <div class="schematic-meta">
-            <span>ПОРТРЕТ</span>
-            <span>ГЕРБ НА НАГРУДНИКЕ · ПОТЁРТЫЙ ВРЕМЕНЕМ</span>
-            <span>СУПЕРКОММАНДОС</span>
-          </div>
-        </div>
-        <div class="schematic-wrap" style="margin-top:2rem">
-          <img src="helmet.jpg" alt="Шлем Кэйдена Мерила" class="schematic-img" style="max-width:320px;margin:0 auto;display:block" />
-          <div class="schematic-meta">
-            <span>Т-ВИЗОР</span>
-            <span>АНТЕННА · ЦАРАПИНЫ БОЁВ</span>
-            <span>ПРАГМАТИЧНОЕ ОТНОШЕНИЕ</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ARSENAL -->
-    <section class="arsenal-strip" id="ch-arsenal">
-      <div class="ars-head">
-        <span class="ars-label">CHAPTER 06 · АРСЕНАЛ</span>
-        <h3>Оружие и снаряжение</h3>
-      </div>
-      <div class="ars-track">
+    <a class="next" href="#ch-armor">05　 Броня　 →</a></div></div></section><section id="ch-armor"><div><small>Глава 05　 /　 08</small><h2>Броня</h2><p class="armor-lead">Композитная броня из бескара и дюрастали. Наследие Шилоса, доведённое собственными руками. На груди — потёртый временем герб клана.</p><p>В повседневной обстановке на станциях Кэйден предпочитает не привлекать внимания: снимает шлем в безопасных зонах, ведёт сдержанные переговоры и держится в тени. Но стоит ситуации накалиться — композитная броня застёгивается на все замки, а тактический визор начинает сканировать периметр.</p><div class="plates"><button aria-pressed="true" data-note="Фронтальный эскиз · Бескар и дюрасталь">Чертёж</button><button aria-pressed="false" data-note="Герб клана на нагруднике. Боевой комплект.">Доспех</button><button aria-pressed="false" data-note="Слева чертёж, справа исходный доспех.">Сравнить</button></div><small id="caption">Фронтальный эскиз · Бескар и дюрасталь</small></div><div class="plate"><img  alt="Доспех Кэйдена. Вид спереди" src="echo/495be5a0e517.webp"><img hidden alt="Кэйден" src="echo/50d22a55aec4.jpeg"><button>＋ Увеличить</button></div><a class="next" href="#ch-arsenal">06　 Арсенал　 →</a></section><section id="ch-arsenal"><small>Глава 06　 /　 08</small><h2>Арсенал</h2><div class="ars-track">
         <article class="ars-card">
           <span class="ars-code">01</span>
           <h4>EE-3M</h4>
@@ -193,9 +235,7 @@
           <p style="margin-top:0.6rem;font-size:0.8rem;color:var(--gold-dim)">ГИПЕРДВИГАТЕЛЬ: Класс 1.5 · СДВОЕННАЯ ЛАЗЕРНАЯ ТУРЕЛЬ</p>
         </article>
       </div>
-    </section>
-
-    <section class="skills-panel">
+    <div class="skills-panel">
       <div class="sk-label">БОЕВОЙ ПРОФИЛЬ</div>
       <div class="sk-grid">
         <div class="sk"><b>Ближний бой в коридорах</b><span>Узкие пространства станций и кораблей.</span></div>
@@ -207,22 +247,14 @@
         <div class="sk"><b>Пилотирование</b><span>«Ржавый Клык» — вторая кожа.</span></div>
         <div class="sk"><b>Выживание</b><span>Шахты, вакуум, засады — всё пройдено.</span></div>
       </div>
-    </section>
-
-    <section class="chapter" id="ch-present">
-      <div class="ch-num">CHAPTER 07</div>
-      <h2 class="ch-title">Настоящее время</h2>
+    </div><a class="next" href="#ch-present">07　 Настоящее время　 →</a></section><section id="ch-present"><div class="split"><div><small>Глава 07　 /　 08</small><h2>Настоящее время</h2><div data-word="MANDO"><svg class="glyph" width="95" height="27" viewBox="0 0 100 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M2 1H10V5L5 14V24"/><path transform="translate(22 2)" d="M8 24V0L4 16V19L6 20"/><path transform="translate(42 2)" d="M7 24V1H11M4 11V16"/><path transform="translate(62 2)" d="M3 0V23H11M7 0V23"/><path transform="translate(82 2)" d="M4 2V19M4 15H9M9 0V24"/></svg></div></div><div>
       <div class="ch-body">
         <p>В текущий период галактической истории Кэйден Мерил — образец хладнокровного, сосредоточенного вольного стрелка. Его имя хорошо известно брокерам контрактов во Внешнем Кольце. Он не страдает излишним романтизмом, но и не опускается до уровня бездумных бандитов.</p>
         <p>Постоянным домом и мобильной штаб-квартирой остаётся тот самый старый грузовой корабль, доведённый до идеального технического состояния собственными руками мастера.</p>
         <p>Пока Империя неумолимо сжимает тиски вокруг свободных миров, Кэйден продолжает следовать простому пути, завещанному приёмным отцом.</p>
         <blockquote class="final">Держать слово.<br>Поддерживать исправность снаряжения.<br>Всегда оставлять за собой право вовремя уйти в гиперпространство.</blockquote>
       </div>
-    </section>
-
-    <section class="chapter code-chapter" id="ch-code">
-      <div class="ch-num">CHAPTER 08</div>
-      <h2 class="ch-title">Резолнаре</h2>
+    <a class="next" href="#ch-code">08　 Резолнаре　 →</a></div></div></section><section id="ch-code"><div class="split"><div><small>Глава 08　 /　 08</small><h2>Резолнаре</h2><div data-word="RESOLNARE"><svg class="glyph" width="171" height="27" viewBox="0 0 180 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M5 0V24M5 10L3 16L5 19H11M5 14H11"/><path transform="translate(22 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(42 2)" d="M5 0V24M2 7L9 4L11 1"/><path transform="translate(62 2)" d="M4 2V19M4 15H9M9 0V24"/><path transform="translate(82 2)" d="M5 0V24M2 7L9 4L11 1M2 12H5M2 18H5"/><path transform="translate(102 2)" d="M7 24V1H11M4 11V16"/><path transform="translate(122 2)" d="M8 24V0L4 16V19L6 20"/><path transform="translate(142 2)" d="M5 0V24M5 10L3 16L5 19H11M5 14H11"/><path transform="translate(162 2)" d="M6 0V8M5 8H7L6 21Z"/></svg></div></div><div><small>Личный кодекс Кэйдена</small>
       <div class="code-list">
         <div class="code-row"><span class="mando">Слово — закон</span><span class="ru">Договор выполняется до последнего пункта</span></div>
         <div class="code-row"><span class="mando">Инженер прежде бойца</span><span class="ru">Исправность снаряжения — основа выживания</span></div>
@@ -232,15 +264,160 @@
         <div class="code-row"><span class="mando">Право уйти</span><span class="ru">Когда уплачено — гиперпространство открыто</span></div>
       </div>
       <p class="char-note">Сдержан. Прагматичен. Держится обособленно. На нейтральных станциях снимает шлем. Слушает информаторов. Трезво оценивает риски. Никогда не предаёт нанимателя до завершения контракта.</p>
-    </section>
+    </div></div></section><footer><a href="#albums" id="back">← Все главы</a></footer></main></div><script>
+// Letter shapes redrawn using the alphabet chart, Mandalorian Sourcebook, p.125.
+const letters=['M8 24V0L4 16V19L6 20','M4 1H9M7 1V23L4 15H7M7 9H11','M8 0V10L3 19V23H10M8 3H12M8 7H12','M3 0V23H11M7 0V23','M6 0V8M5 8H7L6 21Z','M6 22L5 8H7ZM6 8V1H11V4','M8 0V10L12 19V23H6M1 19H3V17M5 19H7V17','M1 1L3 3H1ZM6 1L8 3H6ZM11 1L13 3H11ZM2 23V9H12M12 6V24','M8 0V24M2 23L5 19L11 17','M4 1H9M6 1V17L7 21','M8 0V24M2 5L10 15L8 18H2M2 13H8','M5 0V24M2 7L9 4L11 1M2 12H5M2 18H5','M2 1H10V5L5 14V24','M7 24V1H11M4 11V16','M4 2V19M4 15H9M9 0V24','M4 1H10M7 1V23L4 14H7','M4 1H10M7 1V24M3 10H7M3 15H7','M5 0V24M5 10L3 16L5 19H11M5 14H11','M5 0V24M2 7L9 4L11 1','M9 0V10L3 20V23H11','M4 0V23H10V20M4 12H9','M2 1L8 6V18L2 23M8 0V24','M3 0V10L9 20V23H2','M3 1H10M6 1V23M3 23H10','M4 0V22L5 23M4 10H11','M7 1L3 10H7V23L10 15H7']
+function engrave(el,str){let s=str.toUpperCase().replace(/[^A-Z ]/g,'').slice(0,23);const c=document.createElement('canvas');c.width=Math.max(1,s.length*60);c.height=84;c.className='glyph';c.setAttribute('aria-label',s);let g=c.getContext('2d');g.scale(3,3);g.translate(2,2);g.strokeStyle='#f35a70';g.lineWidth=2.25;for(let l of s){if(l!==' ')g.stroke(new Path2D(letters[l.charCodeAt(0)-65]));g.translate(20,0)}el.innerHTML='';el.append(c)}
+const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 
-    <footer class="end">
-      <p class="end-way">«Держать слово.<br>Поддерживать исправность снаряжения.»</p>
-      <p class="end-meta">— ШИЛОС  ·  КЭЙДЕН МЕРИЛ  ·  СУПЕРКОММАНДОС  ·  ВНЕШНЕЕ КОЛЬЦО</p>
-      <button class="btn-top" id="btnTop" type="button">↑ НАВЕРХ</button>
-    </footer>
-  </main>
+q('.seal').onclick=()=>location.hash='view-scripture'
+q('#stamp').oninput=e=>engrave(q('#mark'),e.target.value)
+all('.plates button').forEach((b,i)=>b.onclick=()=>{q('.plate').classList.toggle('compare',i===2);q('.plate').classList.remove('zoom');q('.plate button').textContent='＋ Увеличить';all('.plate img').forEach((pic,j)=>pic.hidden=i!==2&&i!==j);all('.plates button').forEach(x=>x.setAttribute('aria-pressed',x===b));q('#caption').textContent=b.dataset.note})
+q('.plate button').onclick=e=>{e.target.textContent=q('.plate').classList.toggle('zoom')?'− Свернуть':'＋ Увеличить'}
+const audio=q('audio');audio.volume=.28;q('#tune').onchange=e=>{if(!e.target.files.length)return;if(audio.src.startsWith('blob:'))URL.revokeObjectURL(audio.src);audio.src=URL.createObjectURL(e.target.files[0]);audio.hidden=false;audio.play().catch(()=>{})}
+const pages=['home','albums','about','scripture'], chapters=all('main>section'),names=chapters.map(x=>x.querySelector('h2').textContent)
+const captions=['В шесть лет Кэйден остался один под развалинами рудного комбината. Шилос заметил слабый тепловой след.','Вместо школьной парты — верстак на грузовом судне. Первые уроки приёмного отца.','В день девятнадцатилетия Кэйдена между ним и Шилосом закрылась дверь аварийного шлюза.','Республика пала. Кэйден меняет имя корабля и сам решает, кому дать слово.','Наследство Шилоса. Чертёж и боевой комплект Кэйдена.','Шесть вещей, с которыми Кэйден уходит в рейс. От виброклинка до «Ржавого Клыка».','Империя всё ближе. Сколько ещё в галактике мест, где вольный клинок может выбирать работу?','Шесть правил Кэйдена и право уйти в гиперпространство.']
+let index=0,current='home'
+q('.numbers').innerHTML=pages.map((id,i)=>'<a href="#'+id+'" aria-label="'+['Главная','Главы','Персонаж','Алфавит'][i]+'"></a>').join('')
+q('#monoList').innerHTML='<h2>Хроника　 /　 08</h2>'+chapters.map((ch,i)=>'<a href="#'+ch.id+'"><b>0'+(i+1)+'</b><div class="strip"><div class="c'+i+'"></div></div><strong>'+names[i]+'</strong><em>→</em></a>').join('')
+function gallery(n){
+index=(n+8)%8
+q('.gallery').innerHTML=[-1,0,1].map(d=>{let j=(index+d+8)%8;return '<button aria-label="'+(d?'Выбрать ':'Читать ')+names[j]+'" data-step="'+d+'" class="cover c'+j+(d?'':' active')+'"><b>0'+(j+1)+'</b>'+(j===7?q('.seal span').innerHTML:'')+'<span>'+names[j]+'</span></button>'}).join('')
+q('.row h2').textContent=names[index];q('#desc').textContent=captions[index];q('#open').href='#'+chapters[index].id;q('#open').textContent='Читать главу 0'+(index+1)
+}
+q('#next').onclick=()=>gallery(index+1);q('#prev').onclick=()=>gallery(index-1)
+q('.gallery').onclick=e=>{let b=e.target.closest('[data-step]');if(!b)return;let d=+b.dataset.step;if(d)gallery(index+d);else location.hash=chapters[index].id}
+function route(){
+let id=location.hash.slice(1).replace(/^view-/,''),num=chapters.findIndex(x=>x.id===id)
+current=pages.includes(id)||num>=0?id:'home'
+document.body.classList.toggle('reader',num>=0)
+pages.forEach(k=>document.getElementById(k).hidden=k!==current)
+q('main').hidden=num<0;chapters.forEach((s,i)=>s.hidden=i!==num)
+if(num>=0){index=num;try{localStorage.setItem('km3',index)}catch{}}
+all('nav a,.numbers a').forEach(a=>a.classList.toggle('current',a.hash==='#'+(num>=0?'albums':current)))
+q('.edge').href='#'+pages[(pages.indexOf(current)+1)%4];q('.edge').textContent=['Листай','Персонаж','Алфавит','В начало'][pages.indexOf(current)]||''
+if(current==='albums')gallery(index)
+try{let v=localStorage.getItem('km3');if(v!==null&&chapters[v]){q('#resume').hidden=false;q('#resume').href='#'+chapters[v].id;q('#resume').textContent='Продолжить · '+names[v]+' →'}}catch{}
+scrollTo(0,0);q('header').classList.toggle('shade',num>=0)
+}
+const score=q('#score'), songFile='echo/ash.mp3'
+function refreshScore(){
+ const active=!audio.paused
+ const title=(active?'Приостановить':'Включить')+' музыку'
+ score.setAttribute('aria-label',title);score.setAttribute('aria-pressed',String(active))
+ score.title=title+' · '+(audio.src.startsWith('blob:')?'Свой трек':'Пепел')
+ score.querySelector('span').textContent=active?'Пауза':'Музыка'
+}
+audio.onplay=audio.onpause=refreshScore
+score.onclick=()=>{
+ if(!audio.paused){audio.pause();return}
+ audio.play().catch(()=>{refreshScore();score.title='Не удалось запустить музыку';score.querySelector('span').textContent='Повторить'})
+}
+q('#restore').onclick=()=>{audio.pause();if(audio.src.startsWith('blob:'))URL.revokeObjectURL(audio.src);audio.src=songFile;q('#tune').value='';score.click()}
 
-  <script src="script.js"></script>
-</body>
-</html>
+const stage=q('#stage'),still=matchMedia('(prefers-reduced-motion: reduce)'),space=q('#atmos'),stars=q('#stars'),pen=stars.getContext('2d')
+let paused=still.matches,shown=-1,task,frame,prev=0
+let specks=Array.from({length:112},()=>[Math.random(),Math.random(),.25+Math.random()*1.6,Math.random()*6.28])
+function size(){stars.width=innerWidth;stars.height=innerHeight}
+size();addEventListener('resize',size)
+function paint(t){
+ if(document.hidden||!document.body.classList.contains('live'))return
+ if(!paused)frame=requestAnimationFrame(paint)
+ if(t-prev<33&&!paused)return
+ let dt=Math.min(60,t-prev);prev=t
+ pen.clearRect(0,0,stars.width,stars.height)
+ for(let p of specks){
+ if(!paused){p[1]=(p[1]+1-dt*p[2]*.000018)%1;p[3]+=dt*.00055}
+ let x=p[0]*stars.width+Math.sin(p[3])*13
+ pen.globalAlpha=(.38+.24*Math.sin(p[3]*2))*(Math.abs(p[0]-.5)<.28?.23:1)
+ pen.fillStyle=shown===0||shown===2?'#ffb17b':'#ffedce';pen.beginPath();pen.arc(x,p[1]*stars.height,p[2],0,Math.PI*2);pen.fill()
+ }}
+function run(){cancelAnimationFrame(frame);prev=-100;paint(performance.now());document.body.classList.toggle('paused',paused);q('#motion').textContent=paused?'▷  Оживить фон':'Ⅱ  Пауза фона'}
+q('#motion').onclick=()=>{paused=!paused;run()};document.addEventListener('visibilitychange',run)
+function scene(i){
+ if(shown===i)return
+ shown=i
+ all('#monoList a').forEach((a,j)=>a.classList.toggle('selected',i===j))
+ let outer=document.createElement('div');outer.className='scene'
+ let v=document.createElement('div');v.className='c'+i
+ if(i===7)v.innerHTML=q('.seal span').innerHTML
+ outer.append(v);space.append(outer);outer.getBoundingClientRect();outer.classList.add('show')
+ for(let other of [...space.children])if(other!==outer&&!other.dataset.old){other.dataset.old='1';other.classList.remove('show');setTimeout(()=>other.remove(),1100)}
+}
+all('#monoList a').forEach((a,i)=>{a.onmouseenter=a.onfocus=()=>{if(current==='albums')scene(i)}})
+let scheduled=false
+addEventListener('scroll',()=>{if(current!=='albums'||scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;if(current!=='albums')return;let rows=all('#monoList a');let dist=a=>Math.abs(a.getBoundingClientRect().top-innerHeight*.42);scene(rows.indexOf(rows.reduce((x,y)=>dist(x)<dist(y)?x:y)))})})
+const stills=["echo/f0e73db9c648.webp", "echo/7f4502a3d4fe.webp", "echo/52a36a09fef5.webp", "echo/9036656d9008.webp", "echo/279129ba04e6.webp", "echo/6cd79de8109c.jpeg", "echo/7115f7b556c7.jpeg", "echo/529a363e99f7.jpeg", "echo/f90394161fea.jpeg", "echo/b78844e4caaa.jpeg", "echo/eb7c6c3d0a19.jpeg", "echo/f898a098edf4.jpeg"]
+let lastRoll=-1
+function showRoll(n){
+ if(lastRoll===n)return
+ lastRoll=n
+ const order=[[9,6],[0,1],[3,7],[11,10],[1,0],[5,3],[2,9],[0,11]][n]
+ const stack=document.createDocumentFragment()
+ for(let side=0;side<2;side++){
+ const bank=document.createElement('div'),roll=document.createElement('div')
+ bank.className='bank';roll.className='roll'
+ const unused=Array.from({length:12},(_,k)=>(k*5+n)%12).filter(k=>!order.includes(k))
+ const seq=[order[side],...unused.filter((k,i)=>i%2===side)]
+ for(const k of seq.concat(seq)){
+ const card=document.createElement('div'),pic=new Image()
+ card.className='frameArt'+(k===2?' bubble':k===4?' small':'')
+ pic.alt='';pic.src=stills[k];pic.style.objectPosition=['43%','51%','84%','52%','50%','54%','32%','45%','45%','50%','66%','50%'][k]+' 50%'
+ card.append(pic);roll.append(card)
+ }
+ bank.append(roll);stack.append(bank)
+ }
+ q('#echo').innerHTML='';q('#echo').append(stack)
+}
+
+function redraw(){
+
+ route()
+ const active=current==='albums'||!pages.includes(current)
+ document.body.classList.toggle('live',active);if(active)scene(index);if(document.body.classList.contains('reader'))showRoll(index);run()
+}
+function change(){
+ clearTimeout(task)
+ if(still.matches){redraw();return}
+ stage.classList.add('leaving');task=setTimeout(()=>{stage.classList.add('entering');stage.classList.remove('leaving');redraw();stage.getBoundingClientRect();stage.classList.remove('entering')},345)
+}
+document.addEventListener('click',e=>{
+const anchor=e.target.closest('a[href^="#"]')
+if(!anchor||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+e.preventDefault();const to=anchor.hash.slice(1);if(to===current){window.scrollTo({top:0,behavior:still.matches?'auto':'smooth'});return}
+location.hash='view-'+to})
+window.onhashchange=change
+redraw()
+
+function move(d){let p=pages.indexOf(current);if(p>=0&&pages[p+d])location.hash='view-'+pages[p+d]}
+document.addEventListener('keydown',e=>{if(e.target.matches('input,audio'))return
+if(e.key==='Escape')location.hash=pages.includes(current)?'view-home':'view-albums'
+let d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
+if(d){if(current==='albums')move(d);else if(!pages.includes(current)&&chapters[index+d])location.hash='view-'+chapters[index+d].id;else move(d)}
+if(current==='home'&&e.key==='ArrowDown')move(1)
+})
+let start,lock=0
+document.addEventListener('touchstart',e=>start=e.touches[0],{passive:true})
+document.addEventListener('touchend',e=>{if(!start||!pages.includes(current)||e.target.matches('input'))return
+let x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY
+if(current==='albums'&&Math.abs(x)>45&&Math.abs(y)<Math.abs(x))gallery(index-Math.sign(x))
+else if(Math.abs(y)>65&&Math.abs(x)<Math.abs(y)&&document.documentElement.scrollHeight<=innerHeight+2)move(-Math.sign(y))},{passive:true})
+window.addEventListener('wheel',e=>{if(!pages.includes(current)||e.ctrlKey||Math.abs(e.deltaY)<20||document.documentElement.scrollHeight>innerHeight+2)return
+if(Date.now()>lock)move(Math.sign(e.deltaY));lock=Date.now()+480},{passive:true})
+const bg=q('#dust'),ctx=bg.getContext('2d'),pixels=ctx.createImageData(bg.width,bg.height)
+let grid=Array.from({length:65536},()=>Math.random())
+function noise(x,y){let i=Math.floor(x),j=Math.floor(y)*256,a=x-i,b=y-Math.floor(y);a*=a*(3-2*a);b*=b*(3-2*b);let m=(i+j)&65535;return (1-b)*((1-a)*grid[m]+a*grid[(m+1)&65535])+b*((1-a)*grid[(m+256)&65535]+a*grid[(m+257)&65535])}
+for(let y=0;y<740;y++)for(let x=0;x<1100;x++){
+let t=0;for(let k=1;k<128;k*=2)t+=(noise((x+y*.5)*k/165,y*k/165)-.5)/Math.pow(k,.62)
+let v=25+32*t+Math.random()*11,i=(y*1100+x)*4;pixels.data[i]=v+(x>530?10:0);pixels.data[i+1]=v;pixels.data[i+2]=v+8;pixels.data[i+3]=Math.min(195,210*Math.sin(Math.PI*x/1100)*Math.sin(Math.PI*y/740))}
+ctx.putImageData(pixels,0,0)
+</script></html>
+<!-- Источники дополнительных иллюстраций
+What From Legends Could Work For The Canon Old Republic — CultureSlate (https://www.cultureslate.com/editorials/what-from-legends-could-work-for-the-canon-old-republic)
+The Mandalore Siege by Hoken45 on DeviantArt (https://www.deviantart.com/hoken45/art/The-Mandalore-Siege-862632290)
+Encyclopédie des Mandaloriens (https://french-jediacademy.forumactif.org/t215-encyclopedie-des-mandaloriens)
+The Original History Behind the Mandalorians' Wars Against the Jedi (https://gizmodo.com/mandalorian-crusades-explained-star-wars-kotor-canon-2000643752)
+Unreviewed - Keldabe Minor | Star Wars Roleplay: Chaos (https://www.starwarsrp.net/threads/keldabe-minor.204155/post-2565276)
+ArtStation - Mandalorian City, Ankush Sharma | Fantasielandschaft, Landschaft, Fantasie (https://www.pinterest.com/pin/581175526937582911/)
+mandalorian castle bo katan - Hľadať Googlom | Castle, Fantasy city, Mandalorian (https://www.pinterest.com/pin/233553930668426946/)
+-->
