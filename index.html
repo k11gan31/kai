@@ -153,7 +153,9 @@ header nav{margin-left:auto}header nav a+a{margin-left:10px}
 </header><style>
 .strip div.c5,.strip div.c7{height:100%;padding:0;transform:none;display:grid;place-items:center;background:radial-gradient(ellipse at 52% 62%,#444,#181818 71%,#101010);color:#dfddd7}
 .strip div.c5{background:linear-gradient(115deg,#10101088,#56565677,#15151588),repeating-linear-gradient(118deg,#111 0 9px,#222 10px 11px,#151515 12px 22px)}
-.strip .sigil{height:100%;width:100%;position:absolute;filter:drop-shadow(0 3px 3px #0009);transition:transform .7s}
+.strip .c5 .sigil{--shape:url("echo/ee3m.webp");width:88%}
+.strip .c7 .sigil{--shape:url("echo/resolnare.webp");height:84%}
+.strip .sigil{height:100%;width:100%;position:absolute;background:linear-gradient(160deg,#bdbbb8,#fff 43%,#aaa9a7 72%,#eee);-webkit-mask:var(--shape) center/contain no-repeat;mask:var(--shape) center/contain no-repeat;filter:drop-shadow(0 3px 3px #0009);transition:transform .7s}
 .strip div.c5,.strip div.c7{position:relative}
 .selected .strip .sigil{transform:scale(1.07);color:white}
 #inscription{position:fixed;left:4%;width:92%;top:50%;pointer-events:none;z-index:-1;opacity:0;transform:translateY(-50%) scale(.94);transition:opacity .85s,transform 1.5s}
@@ -168,16 +170,8 @@ body.runic:not(.reader) #inscription{opacity:.145;transform:translateY(-50%) sca
 @media(prefers-reduced-motion:reduce){#inscription,.strip .sigil{transition:none}}
 </style>
 <div id="inscription" aria-hidden="true"></div>
-<template id="armsIcon"><svg class="sigil" viewBox="0 0 220 94" fill="currentColor" aria-hidden="true">
-<g transform="rotate(-10 110 47)">
-<path d="M12 34h6l6 5 31 1 7-4h45l6 5h44v9h-47l-7 5H88l-8 12H63l-4-5-6 9H39l13-22H40L14 60H9zM20 45l-2 7 16-7zM65 55l-2 6 3 3h12l6-9H73l-2 6-2-6z" fill-rule="evenodd"/>
-<path d="M93 54h10l5 15-11 3zM158 42h20v6h-20zM178 38h23v14h-23zM203 37h5v16h-5zM54 22h15v12H54zM70 24h35v7H70zM106 21h15v13h-15zM75 30h6v8h-6zM96 30h5v7h-5zM85 19h8v6h-8z"/>
-<path stroke="#292929" stroke-width="3" d="M59 40h32M114 44h39M114 48h39M183 39v12m6-12v12m6-12v12M56 24v8m5-8v8m51-9v9"/>
-</g></svg></template>
-<template id="clanIcon"><svg class="sigil" viewBox="0 0 214 94" fill="currentColor" aria-hidden="true">
-<g fill="none" stroke="currentColor" opacity=".62"><circle cx="107" cy="47" r="41"/><circle cx="107" cy="47" r="37" stroke-dasharray="34 4.75"/><path d="M5 47h65m74 0h65M37 43h27m86 0h27M37 51h27m86 0h27"/></g>
-<g id="halfSkull"><path d="M106 22L95 24 87 35 90 54 98 59 104 81 106 77 105 52 100 48 96 39 105 43 106 45ZM86 37Q74 26 85 10Q63 27 83 47L85 60 98 76 91 60 86 52Z"/></g><use href="#halfSkull" transform="translate(214 0) scale(-1 1)"/>
-</svg></template>
+<template id="armsIcon"><span class="sigil" aria-hidden="true"></span></template>
+<template id="clanIcon"><span class="sigil" aria-hidden="true"></span></template>
 <div id="stage">
 <div class="full" id="home"><svg class="giant" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#999"/><stop offset="1" stop-color="#171717"/></linearGradient></defs><text x="0" y="285" font-size="374" textLength="1000" lengthAdjust="spacingAndGlyphs">MEREEL</text></svg><svg id="heroPic" viewBox="0 0 416 624"><defs><clipPath id="person"><path d="M0 405L0 315L13 310L21 279L41 268L16 166L23 161L37 178L58 218L83 263L89 287L97 276L99 252L110 230L125 213L135 193L128 182L127 153L117 117L120 99L116 44L110 44L109 30L145 25L145 36L120 43L126 89Q143 48 184 51Q210 52 225 74L222 38L224 38L230 90L240 96L248 159L242 167L253 171L268 179L284 182L283 153L279 150L280 139L290 99L284 55L296 28L307 53L302 99L315 144L310 158L309 188L350 216L370 213L378 238L377 334L394 340L408 366L416 394V624H0Z"/></clipPath></defs><image href="echo/50d22a55aec4.jpeg" width="416" height="624" clip-path="url(#person)"/></svg><button class="seal" title="Прочитать надпись" aria-label="Расшифровать имя"><span data-word="KAYDEN MEREEL"><svg class="glyph" width="247" height="27" viewBox="0 0 260 28" stroke="#f35a70" stroke-width="2.25" fill="none"><path transform="translate(2 2)" d="M8 0V24M2 5L10 15L8 18H2M2 13H8"/><path transform="translate(22 2)" d="M8 24V0L4 16V19L6 20"/><path transform="translate(42 2)" d="M4 0V22L5 23M4 10H11"/><path transform="translate(62 2)" d="M3 0V23H11M7 0V23"/><path transform="translate(82 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(102 2)" d="M7 24V1H11M4 11V16"/><path transform="translate(142 2)" d="M2 1H10V5L5 14V24"/><path transform="translate(162 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(182 2)" d="M5 0V24M5 10L3 16L5 19H11M5 14H11"/><path transform="translate(202 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(222 2)" d="M6 0V8M5 8H7L6 21Z"/><path transform="translate(242 2)" d="M5 0V24M2 7L9 4L11 1M2 12H5M2 18H5"/></svg></span><em>＋</em></button><h1>Кэйден<br>Мерил</h1><p>Вольный клинок Внешнего Кольца</p><div><a class="action" href="#albums">Все главы　→</a><a href="#ch-origin">Читать　→</a></div><a id="resume" hidden></a></div>
 <div class="full" id="albums" hidden><div id="monoList"></div><div class="gallery"></div><div class="row"><button id="prev" aria-label="Назад">←</button><h2 aria-live="polite"></h2><button id="next" aria-label="Вперёд">→</button></div><p id="desc"></p><a class="action" id="open"></a></div>
